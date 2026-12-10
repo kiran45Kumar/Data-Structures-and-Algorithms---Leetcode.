@@ -14,7 +14,7 @@ public:
 
                 if (prev == 0 && next == 0) {
                     flowerbed[i] = 1;
-                    count++;
+                     count++;
                 }
             }
         }

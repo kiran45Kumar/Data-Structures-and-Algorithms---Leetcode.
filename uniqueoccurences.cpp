@@ -22,7 +22,7 @@ bool uniqueOccurrences(vector<int>& arr) {
 }
 
 int main(){
-    vector<int> arr = {1, 2, 3};
+    vector<int> arr = {1, 1, 2, 2, 2, 3, 3};
     bool result = uniqueOccurrences(arr);
     if (result) {
         cout << "All occurrences are unique." << endl;
