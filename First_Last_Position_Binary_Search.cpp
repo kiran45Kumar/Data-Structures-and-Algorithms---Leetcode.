@@ -40,3 +40,15 @@ public:
         return {first, last};
     }
 };
+
+int main() {
+    Solution solution;
+    vector<int> nums = {5, 7, 7, 8, 8, 10};
+    int target = 8;
+
+    vector<int> result = solution.searchRange(nums, target);
+    cout << "First and last positions of " << target << ": ";
+    cout << "[" << result[0] << ", " << result[1] << "]" << endl;
+
+    return 0;
+}

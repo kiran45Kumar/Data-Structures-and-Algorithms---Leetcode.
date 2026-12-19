@@ -15,3 +15,16 @@ vector<int> nextGreaterElement(vector<int>& nums) {
     }
     return result;
 }
+
+int main(){
+    vector<int> nums = {4, 5, 2, 25};
+    vector<int> result = nextGreaterElement(nums);
+
+    cout << "Next greater elements: ";
+    for (int num : result) {
+        cout << num << " ";
+    }
+    cout << endl;
+
+    return 0;
+}

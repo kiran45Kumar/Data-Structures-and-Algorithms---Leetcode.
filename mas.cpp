@@ -14,7 +14,7 @@ public:
         max_sum = current_sum;
 
         for (int i = k; i < nums.size(); i++){
-            current_sum = current_sum+nums[i] - nums[i - k];
+            current_sum = current_sum + nums[i] - nums[i - k];
             if (current_sum > max_sum){
                 max_sum = current_sum; 
                 cout<<max_sum<<endl;

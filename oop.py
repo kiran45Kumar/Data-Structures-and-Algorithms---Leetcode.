@@ -188,85 +188,172 @@
 # send_notification(sms, "Welcome!")
 # send_notification(push, "Welcome!")
 
-class Library:
-    def __init__(self):
-        self.books = {}
-        self.borrowed_books = {}
+# class Library:
+#     def __init__(self):
+#         self.books = {}
+#         self.borrowed_books = {}
 
-    def add_book(self,bookid, book, author):
-        books = {
-            bookid: {book:author}
-        }
-        self.books.update(books)
-    def search_book(self, book):
-        # Your logic  
-          for bookid, details in self.books.items():
-              for title, author in details.items():
-                  if title.lower() == book.lower():
-                      return {
-                            "book_id": bookid,
-                            "title": title,
-                            "author": author,
-                            "status": "Available"
-                      }
-                #   else:
-                #         return{
-                #             "status":"UnAvailable"
-                #         }
-          for bookid, details in self.borrowed_books.items():
-              for title, author in details.items():
-                  if title.lower() == book.lower():
-                      return {
-                            "book_id": bookid,
-                            "title": title,
-                            "author": author,
-                            "status": "Borrowed"
-                      }
-                #   else:
-                #       return {
-                #           "status":"UnAvailable"
-                #       }
-          return {"status": "Unavailable"}    
-    def borrow_book(self, bookid):
-        if bookid in self.borrowed_books:
-            print("Book is already borrowed")
-        elif bookid not in self.books:
-            print("Book doesn't exists in the library")
-        else:
-             self.borrowed_books.update({bookid:self.books[bookid]})
-             self.books.pop(bookid)
-    def return_book(self, bookid):
-        if bookid in self.borrowed_books:
-            book = self.borrowed_books[bookid]
-            self.books.update({bookid:self.borrowed_books[bookid]})
-            self.borrowed_books.pop(bookid)
-            return book
-        elif bookid not in self.borrowed_books:
-            print("Book is not borrowed from the library or doesn't exist")
-    def list_borrowed_books(self):
-        return self.borrowed_books.copy()
-    def display_books(self):
-        print("Books", self.books)
+#     def add_book(self,bookid, book, author):
+#         books = {
+#             bookid: {book:author}
+#         }
+#         self.books.update(books)
+#     def search_book(self, book):
+#         # Your logic  
+#           for bookid, details in self.books.items():
+#               for title, author in details.items():
+#                   if title.lower() == book.lower():
+#                       return {
+#                             "book_id": bookid,
+#                             "title": title,
+#                             "author": author,
+#                             "status": "Available"
+#                       }
+#                 #   else:
+#                 #         return{
+#                 #             "status":"UnAvailable"
+#                 #         }
+#           for bookid, details in self.borrowed_books.items():
+#               for title, author in details.items():
+#                   if title.lower() == book.lower():
+#                       return {
+#                             "book_id": bookid,
+#                             "title": title,
+#                             "author": author,
+#                             "status": "Borrowed"
+#                       }
+#                 #   else:
+#                 #       return {
+#                 #           "status":"UnAvailable"
+#                 #       }
+#           return {"status": "Unavailable"}    
+#     def borrow_book(self, bookid):
+#         if bookid in self.borrowed_books:
+#             print("Book is already borrowed")
+#         elif bookid not in self.books:
+#             print("Book doesn't exists in the library")
+#         else:
+#              self.borrowed_books.update({bookid:self.books[bookid]})
+#              self.books.pop(bookid)
+#     def return_book(self, bookid):
+#         if bookid in self.borrowed_books:
+#             book = self.borrowed_books[bookid]
+#             self.books.update({bookid:self.borrowed_books[bookid]})
+#             self.borrowed_books.pop(bookid)
+#             return book
+#         elif bookid not in self.borrowed_books:
+#             print("Book is not borrowed from the library or doesn't exist")
+#     def list_borrowed_books(self):
+#         return self.borrowed_books.copy()
+#     def display_books(self):
+#         print("Books", self.books)
     
-library = Library()
+# library = Library()
 
 
-library.add_book(101, "Python Basics", "John")
-library.add_book(102, "Clean Code", "Robert")
+# library.add_book(101, "Python Basics", "John")
+# library.add_book(102, "Clean Code", "Robert")
 
-library.display_books()
+# library.display_books()
 
-library.borrow_book(101)
-library.display_books()
+# library.borrow_book(101)
+# library.display_books()
 
-print("Borrowed books:", library.borrowed_books)
+# print("Borrowed books:", library.borrowed_books)
 
 
-library.return_book(101)
+# library.return_book(101)
 
-print("Available:", library.books)
-print("Borrowed:", library.borrowed_books)
+# print("Available:", library.books)
+# print("Borrowed:", library.borrowed_books)
 
-print(library.search_book("Python Basics"))
-# print(library.search_book("Clean"))
-print(library.list_borrowed_books())
+# print(library.search_book("Python Basics"))
+# # print(library.search_book("Clean"))
+# print(library.list_borrowed_books())
+
+
+#solid principles
+
+class FoodItem:
+    def __init__(self, name, price, description):
+        self.name = name
+        self.price = price
+        self.description = description
+        self.is_available = True
+    def display_info(self):
+        print(f"Name: {self.name}, Price: {self.price}, Description: {self.description}, Available: {self.is_available}")
+pizza = FoodItem(
+    "Margherita Pizza",
+    250,
+    "Classic cheese pizza"
+)
+
+burger = FoodItem(
+    "Veg Burger",
+    120,
+    "Vegetable burger"
+)
+
+biryani = FoodItem(
+    "Chicken Biryani",
+    300,
+    "Spicy chicken biryani"
+)
+
+kebab = FoodItem(
+    "Seekh Kebab",
+    200,
+    "Grilled minced meat kebab"
+)
+
+class Restaurant:
+    def __init__(self, name, location, rating):
+        self.name = name
+        self.location = location
+        self.menu = []
+        self.rating = rating
+        self.is_available = True
+    def add_food_item(self, food_item):
+        self.menu.append(food_item)
+    def remove_food_item(self, food_item):
+        if food_item in self.menu:
+            self.menu.remove(food_item)
+    def find_food_item(self, food_name):
+        for item in self.menu:
+            if item.name == food_name:
+                return item.name
+        return None
+    def display_menu(self):
+        print(f"Menu for {self.name}:")
+        for item in self.menu:
+            item.display_info()
+    def update_rating(self, new_rating):
+        self.rating = new_rating
+    def display_info(self):
+        print(f"Name: {self.name}, Location: {self.location}, Rating: {self.rating}, Available: {self.is_available}")
+
+empire = Restaurant(
+    "Empire Restaurant",
+    "Bangalore",
+    4.5
+)
+
+meghana = Restaurant(
+    "Meghana Restaurant",
+    "Bangalore",
+    4.7
+)
+
+empire.add_food_item(pizza)
+empire.add_food_item(burger)
+empire.add_food_item(biryani)
+empire.add_food_item(kebab)
+meghana.add_food_item(pizza)
+meghana.add_food_item(burger)
+meghana.add_food_item(biryani)
+meghana.add_food_item(kebab)
+meghana.remove_food_item(kebab)
+print("Searching for Biryani in Empire Restaurant:", empire.find_food_item("Chicken Biryani"))
+print("Searching for Kebab in Meghana Restaurant:", meghana.find_food_item("Seekh Kebab"))
+empire.display_menu()
+meghana.display_menu()
